@@ -1,29 +1,48 @@
 # Helpdesk Agent
 
-An FDE-style helpdesk workflow that demonstrates **when AI can answer, when a human should take over, and how failures are recovered**. Built as Week 3 of a weekly portfolio project series by [Jashwanth Dasari](https://github.com/dasarijashwanth).
+An FDE-style customer-support workflow that demonstrates:
 
-Fictional company: **StyleDesk** (B2B SaaS). The knowledge base has 30 help articles covering billing, account management, bug reports, and how-tos.
+- When an automated system can answer a support ticket
+- When a human support representative should take over
+- What evidence supports each response
+- How incorrect or unsafe actions are recovered
 
-## Current status
+This project uses **StyleDesk**, a fictional B2B SaaS company. Its current knowledge base contains 30 help articles covering billing, account management, product issues, and how-to questions.
 
-**Day 2 complete** (2026-10-19). See [[Progress]] for the dated log.
+## Current Status
 
-- FastAPI service: `POST /tickets/answer` creates an answer **draft** in an approval queue, `GET /health` for liveness.
-- Approval queue (SQLite): every answer stored as a draft with evidence, routing reason, confidence, model/prompt versions, timings, and an append-only action history. Transitions: approve, send, edit, requeue, assign, supersede, invalidate.
-- Guardrails: prompt-injection detection (escalates), PII redaction in logs and stored drafts, unsupported-claim checks, contradictory-policy detection.
-- Selective automation: only a 5-intent how-to whitelist is auto-sendable, and only when the top article matches the intent's documented article. Billing disputes, bug reports, and account changes always route to humans with an explicit reason.
-- Recovery: sent replies can be superseded (marked as superseded, reason recorded, ticket reopened for human handling). Drafts can be invalidated. Full chain visible per ticket.
-- Duplicate intake: identical ticket text within 10 minutes returns the existing queue id.
+**Day 1 is complete. Day 2 is in progress.**
 
-## Key numbers (Day 2)
+### Implemented on `main`
 
-- Tests: 26/26 passing (helpdesk-agent), 10/10 (AgentEval).
-- Golden set: 40/40 tickets route as expected.
-- Failure demos: 6/6 passing (missing doc, conflicting policy, timeout, duplicate intake, human takeover, requeue).
+- FastAPI service with:
+  - `GET /health`
+  - `POST /tickets/answer`
+- BM25 retrieval over 30 StyleDesk help articles
+- Deterministic extractive mock answer provider
+- Article citations in generated responses
+- BM25-based confidence calculation
+- Low-confidence handoff response
+- 10 Day 1 API tests
 
-## Links
+### Day 2 Work in Progress
 
-- [[Roadmap]] - what is planned for each day
-- [[Progress]] - dated build log
-- [[Automation Policy]] - the explicit rules for answer vs escalate
-- [[Architecture]] - pipeline, queue, and guardrail design
+Day 2 will add:
+
+- Persistent SQLite approval queue
+- Business-policy routing
+- Guardrails and PII redaction
+- Structured human handoffs
+- Draft approval and editing
+- Recovery and requeue workflows
+- Duplicate-intake protection
+- Expanded automated tests and evaluation cases
+
+The Day 2 features above should not be treated as implemented until their code is merged and their tests have passed.
+
+## Project Links
+
+- [[Roadmap]] — planned development stages
+- [[Progress]] — verified work and current status
+- [[Automation Policy]] — proposed answer and escalation rules
+- [[Architecture]] — current and planned system design
