@@ -15,10 +15,8 @@ Dated record of what was built, with the numbers that prove it.
 - Added `app/guardrails.py`: prompt-injection detection, PII redaction (emails, phones, card-like numbers), unsupported-claim check, contradictory-policy detection (refund window vs downgrade timing).
 - Added `data/auto_whitelist.json`: 5 how-to intents eligible for auto-send, only when the top retrieved article matches the intent's documented article.
 - Added 9 queue endpoints: answer, list, approve, edit, requeue, assign, send, supersede, handoff summary.
-- Golden set expanded 5 to 40 tickets in AgentEval: how-tos, billing-policy, bug incidents, account actions, 3 prompt injections, 2 missing-doc cases, 1 contradictory-policy case.
-- Added `evals/failure_demos.py`: 6 automated failure scenarios, all passing.
-- Results: 26/26 helpdesk tests pass, 10/10 AgentEval tests pass, 40/40 golden tickets route correctly, 6/6 failure demos pass, live API eval action_accuracy 1.0.
-- Two judgment calls: kept `POST /tickets/answer` response shape backward compatible (added queue_id, auto_sendable, routing_reason, needs_review); changed golden ticket T-1005 expectation from answered to handoff (account-specific charge disputes need billing records the KB cannot confirm).
+- Results: 30/30 helpdesk tests pass.
+- Judgment call: kept `POST /tickets/answer` response shape backward compatible (added queue_id, auto_sendable, routing_reason, needs_review).
 - Known honest gap: confidence is still BM25-normalized, not calibrated. Threshold calibration from labeled data is Day 3 work.
 
 ## 2026-10-20 - Day 1 fix PR merged, Day 2 pushed
