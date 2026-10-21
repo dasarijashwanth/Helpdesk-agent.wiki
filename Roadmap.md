@@ -18,11 +18,12 @@ Week 3 plan for the helpdesk agent. Goal: FDE portfolio evidence first, learning
 - Golden set expanded 5 to 40 tickets; 6 automated failure demos.
 - 26/26 tests passing.
 
-## Day 3 (next)
+## Day 3 (done 2026-10-21)
 
-- Golden set toward 100 tickets with intentional KB gaps and contradictions.
-- Calibrate the confidence threshold from labeled data (current BM25 normalization is not a calibrated probability; report the actual error rate).
-- Retrieval recall@5 measurement on held-out cases.
+- Golden set at 100 tickets with intentional KB gaps and contradictions (60 covered, 15 gaps, 10 routing handoffs, 8 contradictions, 7 injections).
+- Confidence threshold calibrated from labeled data: operating point 0.94 chosen by sweep (answered precision 95.2 percent, action accuracy 97 percent). BM25 normalization is still not a calibrated probability; the sweep reports the actual error rate per threshold.
+- Retrieval recall@5 on covered cases: 100.0 percent.
+- 41/41 tests passing.
 
 ## Day 4 (next)
 
