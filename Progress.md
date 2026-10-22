@@ -34,3 +34,10 @@ Dated record of what was built, with the numbers that prove it.
 - Contributor PR #1 (neehanthreddym) reviewed, verified locally (14/14 tests), and merged: whitespace-only ticket fields rejected with 422, padded input trimmed, venv/test commands fixed, pytest cache untracked, banner added.
 - The PR's whitespace validation was folded into the Day 2 code so the push did not overwrite it. Local suite now 30/30 (26 Day 2 tests + 4 validation tests).
 - Day 2 pushed to GitHub main via the web UI (GitHub App write access was returning 403; API reads unaffected). Commits 8e928e4, 8b3c264, 79b7e56, 34a334d, 13647df.
+
+## 2026-10-22 - Day 4
+
+- Quality-vs-coverage curve (`evals/curve.py`, results in `evals/results_day4_curve.json` / `.md`): the full tradeoff behind the Day 3 operating point, from real pipeline runs. Answered precision 88.2 percent at threshold 0.35, 95.2 percent at 0.94, 100 percent at 0.96; coverage 68, 63, 56 percent at the same points. Steepest step: coverage drops 34 points between thresholds 0.97 and 0.98, where answered-ticket scores cluster.
+- Cost-aware routing (`evals/cost_routing.py`, results in `evals/results_day4_cost.json` / `.md`): outcomes priced in human minutes (correct draft 1 min skim, wrong draft 21 min with rework, handoff 8 min, escalation 10 min; $30/hour loaded). Expected cost per ticket: 4.98 min at 0.35, 4.33 min at the shipped 0.94, 4.22 min at the cost-optimal 0.96 (cheapest point with answered precision at or above 95 percent; it reaches 100 percent with zero wrong answers). Cost and quality views nearly agree: 0.11 min per ticket apart.
+- Reviewer effort (`evals/reviewer_effort.py`, results in `evals/results_day4_effort.json` / `.md`): at the shipped 0.94 point, 433 human minutes per 100 tickets (63 draft skims, 3 wrong-draft reworks, 30 handoffs, 7 escalations) against a fully manual baseline of 800 minutes: 45.9 percent saved. At 0.96: 422 minutes, 47.2 percent saved. Estimates under the stated minute assumptions, not a time study.
+- Results: 49/49 tests pass (41 prior + 8 new Day 4 tests for curve shape, cost math, and effort accounting). Generate everything with `python -m evals.run_day4`.
