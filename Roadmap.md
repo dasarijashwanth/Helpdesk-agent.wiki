@@ -32,8 +32,14 @@ Week 3 plan for the helpdesk agent. Goal: FDE portfolio evidence first, learning
 - Reviewer-effort measurement (`evals/results_day4_effort.md`): 433 human minutes per 100 tickets at 0.94 against an 800-minute fully manual baseline, 45.9 percent saved.
 - 49/49 tests passing.
 
-## Day 5 (next)
+## Day 5 (done 2026-10-22)
 
-- Full READMEs with the automation policy written out explicitly.
-- Demo story with before/after numbers.
-- Final eval report.
+- Final README: full project documentation with the automation policy written out explicitly (approval-first queue, 5-intent whitelist, always-human categories, guardrail behavior, recovery paths, and the 0.94 vs 0.96 threshold rationale).
+- Demo story with before/after numbers: four ticket fates walked through end to end, each backed by an automated test.
+- 49/49 tests passing. Week 3 complete.
+
+## Possible future work (unscheduled)
+
+- Real LLM provider behind the same queue and guardrails.
+- Close the 2 known KB-gap failures from the Day 3 results.
+- Held-out golden set to validate the operating point on unseen tickets.
